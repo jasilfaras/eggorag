@@ -1,0 +1,636 @@
+/* ═══════════════════════════════════════════════════════════════
+   FRAGMENTED MEMORY DECODER — Weirdcore Design System
+   MS-Paint Geocities x Psychic Breakdown x Stranger Things
+   ═══════════════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Creepster&family=Caveat:wght@400;700&family=VT323&display=swap');
+
+/* ── Reset ─────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --black: #000000;
+  --red: #FF0000;
+  --red-dim: #990000;
+  --red-glow: #ff000066;
+  --white: #e0e0e0;
+  --grey-blue: #7a8a99;
+  --sickly-green: #33ff33;
+  --terminal-bg: #0a0a0a;
+  --font-creepy: 'Creepster', cursive;
+  --font-handwritten: 'Caveat', cursive;
+  --font-terminal: 'VT323', monospace;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--font-terminal);
+  cursor: crosshair;
+}
+
+::selection {
+  background: var(--red);
+  color: var(--black);
+}
+
+/* Crude scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--black);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--red);
+  border: 1px solid var(--black);
+}
+
+/* ── Keyframes ─────────────────────────────────────────────── */
+
+@keyframes flicker {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  5% {
+    opacity: 0.3;
+  }
+
+  10% {
+    opacity: 0.8;
+  }
+
+  15% {
+    opacity: 0.4;
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.9;
+  }
+
+  55% {
+    opacity: 0.3;
+  }
+
+  60% {
+    opacity: 1;
+  }
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes glitch-x {
+
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  10% {
+    transform: translateX(-3px);
+  }
+
+  20% {
+    transform: translateX(2px);
+  }
+
+  30% {
+    transform: translateX(-1px);
+  }
+
+  40% {
+    transform: translateX(4px);
+  }
+
+  50% {
+    transform: translateX(-2px);
+  }
+
+  60% {
+    transform: translateX(1px);
+  }
+}
+
+@keyframes pulse-red {
+
+  0%,
+  100% {
+    text-shadow: 0 0 5px var(--red), 0 0 10px var(--red);
+  }
+
+  50% {
+    text-shadow: 0 0 20px var(--red), 0 0 40px var(--red), 0 0 60px var(--red-dim);
+  }
+}
+
+@keyframes scanline {
+  0% {
+    top: -100%;
+  }
+
+  100% {
+    top: 100%;
+  }
+}
+
+@keyframes typewriter-blink {
+
+  0%,
+  100% {
+    border-color: var(--red);
+  }
+
+  50% {
+    border-color: transparent;
+  }
+}
+
+@keyframes drift {
+
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(var(--rot, -2deg));
+  }
+
+  25% {
+    transform: translate(3px, -2px) rotate(calc(var(--rot, -2deg) + 1deg));
+  }
+
+  50% {
+    transform: translate(-2px, 4px) rotate(calc(var(--rot, -2deg) - 0.5deg));
+  }
+
+  75% {
+    transform: translate(1px, -1px) rotate(calc(var(--rot, -2deg) + 0.5deg));
+  }
+}
+
+@keyframes static-noise {
+  0% {
+    background-position: 0 0;
+  }
+
+  100% {
+    background-position: 100% 100%;
+  }
+}
+
+/* ── Layout ────────────────────────────────────────────────── */
+
+.app-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* CRT scanline overlay */
+.app-container::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 999;
+  background: repeating-linear-gradient(0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 0, 0, 0.15) 2px,
+      rgba(0, 0, 0, 0.15) 4px);
+}
+
+/* ── 3D Graph Background ──────────────────────────────────── */
+
+.graph-layer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  opacity: 0.85;
+}
+
+.graph-layer canvas {
+  background: transparent !important;
+}
+
+/* ── Terminal (Center) ────────────────────────────────────── */
+
+.terminal-container {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-0.5deg);
+  z-index: 10;
+  width: min(650px, 85vw);
+  max-height: 70vh;
+}
+
+.terminal-border-svg {
+  position: absolute;
+  top: -12px;
+  left: -12px;
+  width: calc(100% + 24px);
+  height: calc(100% + 24px);
+  pointer-events: none;
+  z-index: 11;
+}
+
+.terminal-inner {
+  background: var(--terminal-bg);
+  border: 2px solid var(--red-dim);
+  padding: 20px 24px;
+  position: relative;
+  box-shadow:
+    0 0 15px var(--red-glow),
+    inset 0 0 30px rgba(255, 0, 0, 0.05),
+    4px 4px 0 var(--red-dim),
+    -2px -2px 0 #330000;
+}
+
+.terminal-header {
+  font-family: var(--font-creepy);
+  color: var(--red);
+  font-size: 1.1rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  animation: flicker 4s infinite;
+  text-shadow: 0 0 10px var(--red-glow);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.terminal-header .status-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: var(--red);
+  border-radius: 50%;
+  animation: pulse-red 2s infinite;
+  margin-right: 8px;
+}
+
+.terminal-divider {
+  border: none;
+  border-top: 1px dashed var(--red-dim);
+  margin: 8px 0 16px;
+}
+
+.terminal-output {
+  font-family: var(--font-terminal);
+  font-size: 1.1rem;
+  color: var(--white);
+  line-height: 1.6;
+  min-height: 120px;
+  max-height: 35vh;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.terminal-output .cursor-blink {
+  display: inline-block;
+  width: 10px;
+  height: 1.2em;
+  background: var(--red);
+  animation: typewriter-blink 0.7s steps(1) infinite;
+  vertical-align: text-bottom;
+  margin-left: 2px;
+}
+
+.terminal-output .traversing {
+  color: var(--red);
+  animation: glitch-x 0.3s infinite, flicker 0.5s infinite;
+  font-weight: bold;
+}
+
+.terminal-input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  border-top: 1px solid var(--red-dim);
+  padding-top: 12px;
+}
+
+.terminal-input-row .prompt-char {
+  font-family: var(--font-terminal);
+  color: var(--red);
+  font-size: 1.3rem;
+  flex-shrink: 0;
+  animation: pulse-red 3s infinite;
+}
+
+.terminal-input-row input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--sickly-green);
+  font-family: var(--font-terminal);
+  font-size: 1.1rem;
+  caret-color: var(--red);
+}
+
+.terminal-input-row input::placeholder {
+  color: var(--grey-blue);
+  opacity: 0.5;
+}
+
+.terminal-input-row button {
+  background: var(--red);
+  color: var(--black);
+  border: 2px solid var(--white);
+  padding: 4px 14px;
+  font-family: var(--font-terminal);
+  font-size: 1rem;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  transition: all 0.1s;
+}
+
+.terminal-input-row button:hover {
+  background: var(--white);
+  color: var(--red);
+  box-shadow: 0 0 15px var(--red-glow);
+}
+
+.terminal-input-row button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ── Noise Elements ───────────────────────────────────────── */
+
+.noise-layer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.noise-element {
+  position: absolute;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.noise-note {
+  font-family: var(--font-handwritten);
+  color: var(--red);
+  font-size: 1.3rem;
+  transform: rotate(var(--rot, -3deg));
+  animation: drift 8s ease-in-out infinite;
+  text-shadow: 1px 1px 0 #330000;
+  user-select: none;
+  line-height: 1.3;
+  max-width: 200px;
+}
+
+.noise-note.white {
+  color: var(--white);
+  opacity: 0.7;
+}
+
+.noise-note.faded {
+  opacity: 0.25;
+  font-size: 1rem;
+}
+
+.forbidden-btn {
+  background: var(--red);
+  color: var(--white);
+  border: 3px solid var(--white);
+  padding: 10px 18px;
+  font-family: var(--font-creepy);
+  font-size: 1.1rem;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transform: rotate(2deg);
+  box-shadow: 3px 3px 0 #330000;
+  transition: all 0.2s;
+  user-select: none;
+  pointer-events: auto;
+}
+
+.forbidden-btn:hover {
+  transform: rotate(-1deg) scale(1.05);
+  box-shadow: 0 0 30px var(--red-glow), 3px 3px 0 var(--red);
+}
+
+.forbidden-btn.clicked {
+  background: var(--black);
+  color: var(--red);
+  animation: glitch-x 0.15s infinite;
+}
+
+.spinner {
+  color: var(--red);
+  font-size: 2.5rem;
+  animation: spin-slow var(--speed, 6s) linear infinite;
+  user-select: none;
+  text-shadow: 0 0 10px var(--red-glow);
+}
+
+.spinner.reverse {
+  animation: spin-reverse var(--speed, 8s) linear infinite;
+}
+
+.spinner.white {
+  color: var(--grey-blue);
+  opacity: 0.4;
+}
+
+.crude-circle {
+  width: var(--size, 40px);
+  height: var(--size, 40px);
+  border: 2px solid var(--red-dim);
+  border-radius: 50%;
+  opacity: 0.3;
+  animation: spin-slow 20s linear infinite;
+}
+
+.crude-cross {
+  font-family: var(--font-terminal);
+  color: var(--red-dim);
+  font-size: 2rem;
+  opacity: 0.2;
+  transform: rotate(45deg);
+}
+
+/* Arrow drawn crude */
+.crude-arrow {
+  font-family: var(--font-creepy);
+  color: var(--red);
+  font-size: 2rem;
+  transform: rotate(var(--rot, 0deg));
+  opacity: 0.7;
+}
+
+/* "Static" noise patches */
+.static-patch {
+  width: var(--size, 60px);
+  height: var(--size, 40px);
+  background: repeating-linear-gradient(0deg,
+      transparent,
+      transparent 1px,
+      var(--red-dim) 1px,
+      var(--red-dim) 2px);
+  opacity: 0.08;
+  animation: static-noise 0.5s steps(5) infinite;
+}
+
+/* Scrawled "redacted" lines */
+.redacted-line {
+  width: var(--w, 100px);
+  height: 3px;
+  background: var(--red);
+  transform: rotate(var(--rot, 0deg));
+  opacity: 0.4;
+}
+
+/* Memory count badge */
+.memory-counter {
+  font-family: var(--font-terminal);
+  color: var(--red);
+  font-size: 0.85rem;
+  border: 1px solid var(--red-dim);
+  padding: 4px 10px;
+  background: rgba(255, 0, 0, 0.05);
+  letter-spacing: 2px;
+}
+
+/* Title scrawl */
+.page-title {
+  font-family: var(--font-creepy);
+  color: var(--red);
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  letter-spacing: 6px;
+  text-shadow:
+    3px 3px 0 #330000,
+    0 0 20px var(--red-glow);
+  transform: rotate(-1deg);
+  user-select: none;
+}
+
+.subtitle {
+  font-family: var(--font-handwritten);
+  color: var(--grey-blue);
+  font-size: 1.2rem;
+  opacity: 0.6;
+  margin-top: 4px;
+  letter-spacing: 1px;
+}
+
+/* ── Scattered GIFs ───────────────────────────────────────── */
+
+.noise-gif {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  filter: contrast(1.1) brightness(1);
+  mix-blend-mode: normal;
+  transition: filter 0.3s, transform 0.3s;
+}
+
+.noise-gif:hover {
+  filter: contrast(1.5) brightness(1.3);
+  transform: scale(1.08);
+  pointer-events: auto;
+}
+
+.noise-gif.red-tint {
+  filter: contrast(1.2) brightness(0.9) sepia(1) hue-rotate(330deg) saturate(4);
+}
+
+.noise-gif.red-tint:hover {
+  filter: contrast(1.6) brightness(1.2) sepia(1) hue-rotate(330deg) saturate(5);
+  transform: scale(1.08);
+}
+
+.noise-gif.ghost {
+  opacity: 0.55;
+  animation: drift 12s ease-in-out infinite;
+}
+
+.noise-gif.flicker-gif {
+  animation: flicker 3s steps(3) infinite;
+}
+
+.noise-gif.bob {
+  animation: gif-bob 4s ease-in-out infinite;
+}
+
+@keyframes gif-bob {
+
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--rot, 0deg));
+  }
+
+  50% {
+    transform: translateY(-8px) rotate(var(--rot, 0deg));
+  }
+}
+
+.noise-gif.spin-gif {
+  animation: spin-slow var(--speed, 20s) linear infinite;
+}
+
+.gif-label {
+  position: absolute;
+  font-family: var(--font-handwritten);
+  color: var(--red);
+  font-size: 0.9rem;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0.7;
+  transform: rotate(var(--rot, -2deg));
+}

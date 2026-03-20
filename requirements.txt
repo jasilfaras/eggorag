@@ -1,0 +1,17 @@
+# Fragmented Memory Decoder
+# ─────────────────────────────────────────────────────
+# IMPORTANT: Use Python 3.10 or 3.11 inside a venv.
+# Python 3.12+ may cause C++ compilation errors with
+# some ML wheel dependencies during pip install.
+#
+#   python3.11 -m venv .venv
+#   source .venv/bin/activate
+#   pip install -r requirements.txt
+# ─────────────────────────────────────────────────────
+
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+chromadb==0.5.23
+networkx==3.4.2
+httpx==0.28.1
+pydantic==2.10.4

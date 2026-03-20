@@ -1,0 +1,252 @@
+[
+  {
+    "id": "mem_001",
+    "day": 1,
+    "text": "Day 1: Woke near the school. Vines everywhere. Air tastes like metal."
+  },
+  {
+    "id": "mem_002",
+    "day": 1,
+    "text": "Day 1: Front entrance blocked. Thick vine growth pulsing like veins."
+  },
+  {
+    "id": "mem_003",
+    "day": 1,
+    "text": "Day 1: Clock tower chimed three times. Vines went still for a full minute."
+  },
+  {
+    "id": "mem_004",
+    "day": 1,
+    "text": "Day 1: Gate rift behind trailer park. Thin. Flickering."
+  },
+  {
+    "id": "mem_005",
+    "day": 2,
+    "text": "Day 2: Spores dense near library. Hard to breathe."
+  },
+  {
+    "id": "mem_006",
+    "day": 2,
+    "text": "Day 2: Library basement has old maps. Utility tunnels connect school to trailer park."
+  },
+  {
+    "id": "mem_007",
+    "day": 2,
+    "text": "Day 2: Demobats nest in cafeteria ceiling. Thirty of them. Sleep during day."
+  },
+  {
+    "id": "mem_008",
+    "day": 2,
+    "text": "Day 2: Demobats scatter from bright light. They hate it."
+  },
+  {
+    "id": "mem_009",
+    "day": 3,
+    "text": "Day 3: AV room still has power. UV lamps and stage lights inside."
+  },
+  {
+    "id": "mem_010",
+    "day": 3,
+    "text": "Day 3: Henry walked past AV room without looking. Blind spot confirmed."
+  },
+  {
+    "id": "mem_011",
+    "day": 3,
+    "text": "Day 3: Henry patrols main hallway. Every three hours exactly."
+  },
+  {
+    "id": "mem_012",
+    "day": 3,
+    "text": "Day 3: Working radio in music room. Picks up real-world static."
+  },
+  {
+    "id": "mem_013",
+    "day": 3,
+    "text": "Day 3: Music played — Henry's grip loosened. Walls flickered."
+  },
+  {
+    "id": "mem_014",
+    "day": 4,
+    "text": "Day 4: Red vines in gym. Fire works. Need more flares."
+  },
+  {
+    "id": "mem_015",
+    "day": 4,
+    "text": "Day 4: Janitor closet near gym. Bleach and ammonia. Flammable."
+  },
+  {
+    "id": "mem_016",
+    "day": 4,
+    "text": "Day 4: Gym has emergency flares. Red box near exit. Three left."
+  },
+  {
+    "id": "mem_017",
+    "day": 4,
+    "text": "Day 4: Tunnel entrance in gym boiler room. Goes east underground."
+  },
+  {
+    "id": "mem_018",
+    "day": 5,
+    "text": "Day 5: Clock chimes — vines retreat. Every time. Like a reset."
+  },
+  {
+    "id": "mem_019",
+    "day": 5,
+    "text": "Day 5: Henry freezes after hive mind pulse. Two minutes. Eyes closed."
+  },
+  {
+    "id": "mem_020",
+    "day": 5,
+    "text": "Day 5: Hive mind pulses every six hours. Demogorgon howls each time."
+  },
+  {
+    "id": "mem_021",
+    "day": 5,
+    "text": "Day 5: Spores thin near running water. Creek behind school is clear."
+  },
+  {
+    "id": "mem_022",
+    "day": 5,
+    "text": "Day 5: Pool area — fewer spores. Chlorine repels them."
+  },
+  {
+    "id": "mem_023",
+    "day": 6,
+    "text": "Day 6: Demogorgon hunts by sound. Dropped a can — came running."
+  },
+  {
+    "id": "mem_024",
+    "day": 6,
+    "text": "Day 6: Creek connects to drain under football field. Stay low."
+  },
+  {
+    "id": "mem_025",
+    "day": 6,
+    "text": "Day 6: Gate rift pulses weaker at dawn. Almost see through."
+  },
+  {
+    "id": "mem_026",
+    "day": 6,
+    "text": "Day 6: Henry avoids trailer park. Something disturbs him there."
+  },
+  {
+    "id": "mem_027",
+    "day": 6,
+    "text": "Day 6: Demogorgon circles wide around the gate rift. Won't go near."
+  },
+  {
+    "id": "mem_028",
+    "day": 7,
+    "text": "Day 7: Running Up That Hill. Hummed it. Henry flinched."
+  },
+  {
+    "id": "mem_029",
+    "day": 7,
+    "text": "Day 7: Radio connects to school PA system. Direct wire."
+  },
+  {
+    "id": "mem_030",
+    "day": 7,
+    "text": "Day 7: PA music disorients Henry. But Demogorgon follows sound."
+  },
+  {
+    "id": "mem_031",
+    "day": 7,
+    "text": "Day 7: Demobats slower at night. Cold makes them sluggish."
+  },
+  {
+    "id": "mem_032",
+    "day": 7,
+    "text": "Day 7: Walkie-talkies in AV room. One has battery. Sound decoy."
+  },
+  {
+    "id": "mem_033",
+    "day": 7,
+    "text": "Day 7: Found tunnel from library maps. Boiler room entrance is real."
+  },
+  {
+    "id": "mem_034",
+    "day": 8,
+    "text": "Day 8: Henry ignores AV room. Four patrols today. Confirmed."
+  },
+  {
+    "id": "mem_035",
+    "day": 8,
+    "text": "Day 8: Gate rift widest at dawn. Six feet across."
+  },
+  {
+    "id": "mem_036",
+    "day": 8,
+    "text": "Day 8: Vines thinner near gym. Boiler heat weakens them."
+  },
+  {
+    "id": "mem_037",
+    "day": 8,
+    "text": "Day 8: Hive mind pulse — everything freezes. Ten seconds. Even Demogorgon."
+  },
+  {
+    "id": "mem_038",
+    "day": 8,
+    "text": "Day 8: Clock is mechanical. If jammed — continuous chime. Vines stay down."
+  },
+  {
+    "id": "mem_039",
+    "day": 8,
+    "text": "Day 8: Power returning in bursts. Can move small objects. Not enough to fight."
+  },
+  {
+    "id": "mem_040",
+    "day": 9,
+    "text": "Day 9: Tunnel is clear. No vines. No spores. Runs east one mile."
+  },
+  {
+    "id": "mem_041",
+    "day": 9,
+    "text": "Day 9: Tunnel exits near trailer park. Two hundred yards from gate."
+  },
+  {
+    "id": "mem_042",
+    "day": 9,
+    "text": "Day 9: Dawn plus hive pulse. Everything freezes. Gate widest. That is the window."
+  },
+  {
+    "id": "mem_043",
+    "day": 9,
+    "text": "Day 9: Need distraction at school first. PA system. Flares. Something loud."
+  },
+  {
+    "id": "mem_044",
+    "day": 9,
+    "text": "Day 9: UV lamps clear Demobats from cafeteria. Opens path to boiler room."
+  },
+  {
+    "id": "mem_045",
+    "day": 9,
+    "text": "Day 9: Boiler room to tunnel. Tunnel to trailer park. Trailer park to gate. That is the path."
+  },
+  {
+    "id": "mem_046",
+    "day": 5,
+    "text": "Day 5: Demogorgon ate a vine tendril. Not allies. They compete."
+  },
+  {
+    "id": "mem_047",
+    "day": 6,
+    "text": "Day 6: East wing collapsed day 4. Must go through gym to reach boiler room."
+  },
+  {
+    "id": "mem_048",
+    "day": 7,
+    "text": "Day 7: Henry talks alone. Called gate his anchor point."
+  },
+  {
+    "id": "mem_049",
+    "day": 8,
+    "text": "Day 8: Four Demobats between AV room and cafeteria. Rest roost deeper."
+  },
+  {
+    "id": "mem_050",
+    "day": 9,
+    "text": "Day 9: Too tired. Someone connect these pieces. The path is there."
+  }
+]
